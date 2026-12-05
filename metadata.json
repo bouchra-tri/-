@@ -1,0 +1,10 @@
+{
+  "name": "منصة تسجيل دخول التلاميذ - متوسطة سعدون عاشور",
+  "description": "منصة رسمية ذكية لتسجيل دخول وتتبع حضور تلاميذ متوسطة سعدون عاشور عبر مسح بطاقات الباركود وإدارة الحضور والغيابات.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

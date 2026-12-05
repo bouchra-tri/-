@@ -1,0 +1,299 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted administrator privilege marker keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 256 },
+        "name": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "role", "active", "createdAt"]
+    },
+    "StaffAccess": {
+      "title": "StaffAccess",
+      "description": "Role-based access grant for verified school staff (admin, guard, teacher) keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 256 },
+        "name": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "guard", "teacher"] },
+        "teacherId": { "type": "string", "maxLength": 64 },
+        "inviteId": { "type": "string", "maxLength": 128 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email", "name", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Admin-created staff role pre-authorization keyed by deterministic email key.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 256 },
+        "name": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "guard", "teacher"] },
+        "teacherId": { "type": "string", "maxLength": 64 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "email", "name", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student record with fixed ID and barcode.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "barcode": { "type": "string", "maxLength": 64 },
+        "nationalId": { "type": "string", "maxLength": 64 },
+        "firstName": { "type": "string", "maxLength": 120 },
+        "lastName": { "type": "string", "maxLength": 120 },
+        "gender": { "type": "string", "enum": ["M", "F"] },
+        "grade": { "type": "string", "enum": ["1AM", "2AM", "3AM", "4AM"] },
+        "classroom": { "type": "string", "maxLength": 32 },
+        "birthDate": { "type": "string", "maxLength": 32 },
+        "birthPlace": { "type": "string", "maxLength": 120 },
+        "guardianName": { "type": "string", "maxLength": 150 },
+        "guardianPhone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["active", "transferred", "suspended"] },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "barcode", "firstName", "lastName", "gender", "grade", "classroom"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Gate check-in, late, excused, or absent attendance record with deterministic ID.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "barcode": { "type": "string", "maxLength": 64 },
+        "studentName": { "type": "string", "maxLength": 200 },
+        "grade": { "type": "string", "enum": ["1AM", "2AM", "3AM", "4AM"] },
+        "classroom": { "type": "string", "maxLength": 32 },
+        "date": { "type": "string", "maxLength": 32 },
+        "timestamp": { "type": "string", "maxLength": 32 },
+        "fullDateTime": { "type": "string", "maxLength": 64 },
+        "session": { "type": "string", "maxLength": 32 },
+        "periodId": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "enum": ["present", "late", "excused", "absent"] },
+        "lateMinutes": { "type": "number" },
+        "device": { "type": "string", "enum": ["scanner_gun", "camera", "manual", "simulator"] },
+        "excuseReason": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "smsSent": { "type": "boolean" },
+        "smsSentAt": { "type": "string", "maxLength": 64 },
+        "smsMessage": { "type": "string", "maxLength": 500 },
+        "notificationChannel": { "type": "string", "enum": ["sms", "whatsapp"] },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "studentName", "classroom", "date", "timestamp", "status", "lateMinutes", "device"]
+    },
+    "AbsenceNotice": {
+      "title": "AbsenceNotice",
+      "description": "Staged legal absence notice (Notice 1, Notice 2, Formal Warning).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 200 },
+        "nationalId": { "type": "string", "maxLength": 64 },
+        "grade": { "type": "string", "enum": ["1AM", "2AM", "3AM", "4AM"] },
+        "classroom": { "type": "string", "maxLength": 32 },
+        "guardianName": { "type": "string", "maxLength": 150 },
+        "guardianPhone": { "type": "string", "maxLength": 40 },
+        "stage": { "type": "string", "enum": ["notice_1", "notice_2", "formal_warning"] },
+        "absenceDaysCount": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 32 },
+        "lastAbsenceDate": { "type": "string", "maxLength": 32 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "sentDate": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["pending", "sent", "justified", "cancelled"] },
+        "channel": { "type": "string", "enum": ["sms", "whatsapp", "official_letter", "hand_delivered"] },
+        "referenceNumber": { "type": "string", "maxLength": 64 },
+        "excuseReason": { "type": "string", "maxLength": 500 },
+        "excuseDate": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "studentName", "grade", "classroom", "stage", "absenceDaysCount", "status", "referenceNumber", "createdAt", "updatedAt"]
+    },
+    "TeacherAttendanceSession": {
+      "title": "TeacherAttendanceSession",
+      "description": "Classroom attendance roll-call session recorded by teachers and reviewed by administration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 32 },
+        "classroom": { "type": "string", "maxLength": 32 },
+        "grade": { "type": "string", "enum": ["1AM", "2AM", "3AM", "4AM"] },
+        "periodId": { "type": "string", "maxLength": 16 },
+        "periodLabel": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "teacherId": { "type": "string", "maxLength": 64 },
+        "teacherName": { "type": "string", "maxLength": 150 },
+        "teacherUsername": { "type": "string", "maxLength": 100 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["draft", "submitted", "approved", "locked"] },
+        "records": { "type": "array" },
+        "summary": { "type": "object" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "submittedAt": { "type": "string", "maxLength": 64 },
+        "approvedAt": { "type": "string", "maxLength": 64 },
+        "approvedBy": { "type": "string", "maxLength": 150 },
+        "lockedAt": { "type": "string", "maxLength": 64 },
+        "lockedBy": { "type": "string", "maxLength": 150 },
+        "auditTrail": { "type": "array" }
+      },
+      "required": ["id", "date", "classroom", "periodId", "subject", "teacherId", "teacherName", "status", "records", "createdAt", "updatedAt"]
+    },
+    "TimetableSession": {
+      "title": "TimetableSession",
+      "description": "Weekly timetable session mapping day, slot, classroom, subject, teacher, and room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "day": { "type": "string", "enum": ["sunday", "monday", "tuesday", "wednesday", "thursday"] },
+        "slotId": { "type": "string", "enum": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"] },
+        "classroom": { "type": "string", "maxLength": 32 },
+        "grade": { "type": "string", "enum": ["1AM", "2AM", "3AM", "4AM"] },
+        "subject": { "type": "string", "maxLength": 120 },
+        "teacherId": { "type": "string", "maxLength": 64 },
+        "teacherName": { "type": "string", "maxLength": 150 },
+        "room": { "type": "string", "maxLength": 64 },
+        "color": { "type": "string", "maxLength": 32 },
+        "group": { "type": "string", "maxLength": 64 },
+        "startTime": { "type": "string", "maxLength": 16 },
+        "endTime": { "type": "string", "maxLength": 16 },
+        "academicYear": { "type": "string", "maxLength": 32 }
+      },
+      "required": ["id", "day", "slotId", "classroom", "grade", "subject", "teacherId", "teacherName", "room"]
+    },
+    "TimetableHistory": {
+      "title": "TimetableHistory",
+      "description": "Versioned snapshot of an imported timetable.",
+      "type": "object",
+      "properties": {
+        "meta": { "type": "object" },
+        "sessions": { "type": "array" }
+      },
+      "required": ["meta", "sessions"]
+    },
+    "AppUserProfile": {
+      "title": "AppUserProfile",
+      "description": "Sanitized staff/teacher account directory entry (without plaintext password).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 100 },
+        "name": { "type": "string", "maxLength": 180 },
+        "role": { "type": "string", "enum": ["admin", "teacher"] },
+        "teacherId": { "type": "string", "maxLength": 64 },
+        "assignedClassrooms": { "type": "array" },
+        "assignedSubjects": { "type": "array" },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 200 },
+        "isActive": { "type": "boolean" },
+        "isCustomAdminConfigured": { "type": "boolean" },
+        "lastPasswordChange": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "lastLogin": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "username", "name", "role", "assignedClassrooms", "assignedSubjects", "isActive"]
+    },
+    "SchoolConfig": {
+      "title": "SchoolConfig",
+      "description": "School settings, active timetable metadata, and sync/migration metadata documents.",
+      "type": "object",
+      "properties": {
+        "configType": { "type": "string", "enum": ["settings", "active_timetable_meta", "system_meta"] },
+        "payload": { "type": "object" },
+        "version": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["configType", "payload", "updatedAt"]
+    },
+    "BackupRecord": {
+      "title": "BackupRecord",
+      "description": "Pre-migration or manual backup verification metadata stored by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 200 },
+        "source": { "type": "string", "maxLength": 64 },
+        "counts": { "type": "object" },
+        "checksum": { "type": "string", "maxLength": 128 },
+        "verified": { "type": "boolean" }
+      },
+      "required": ["id", "createdAt", "createdBy", "source", "counts", "verified"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role markers keyed by Firebase Auth UID."
+    },
+    "/staff_access/{uid}": {
+      "schema": { "$ref": "#/entities/StaffAccess" },
+      "description": "Verified staff access role assignments (admin, guard, teacher)."
+    },
+    "/staff_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Admin-issued staff role invitations keyed by deterministic email key."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Enrolled student roster keyed by deterministic student doc ID."
+    },
+    "/attendance_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily and gate attendance records keyed by deterministic record doc ID."
+    },
+    "/absence_notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/AbsenceNotice" },
+      "description": "Staged absence warning notices."
+    },
+    "/teacher_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TeacherAttendanceSession" },
+      "description": "Teacher roll-call attendance sessions."
+    },
+    "/timetable_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TimetableSession" },
+      "description": "Weekly timetable sessions."
+    },
+    "/timetable_history/{historyId}": {
+      "schema": { "$ref": "#/entities/TimetableHistory" },
+      "description": "Versioned timetable history snapshots."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/AppUserProfile" },
+      "description": "Sanitized school staff/teacher directory."
+    },
+    "/school_config/{configId}": {
+      "schema": { "$ref": "#/entities/SchoolConfig" },
+      "description": "Singleton school settings, active timetable metadata, and system version/migration state."
+    },
+    "/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupRecord" },
+      "description": "Pre-migration and administrative backup audit records."
+    }
+  }
+}

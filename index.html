@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#065f46" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="سعدون عاشور" />
+    <title>منصة تسجيل دخول التلاميذ - متوسطة سعدون عاشور</title>
+    <meta name="description" content="منصة رسمية ذكية لتسجيل دخول وتتبع حضور تلاميذ متوسطة سعدون عاشور عبر مسح بطاقات الباركود وإدارة الحضور والغيابات." />
+    <meta property="og:title" content="منصة تسجيل دخول التلاميذ - متوسطة سعدون عاشور" />
+    <meta property="og:description" content="منصة رسمية ذكية لتسجيل دخول وتتبع حضور تلاميذ متوسطة سعدون عاشور عبر مسح بطاقات الباركود وإدارة الحضور والغيابات." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      (function() {
+        try {
+          var raw = localStorage.getItem('saadoun_theme_config_v2');
+          var cfg = raw ? JSON.parse(raw) : null;
+          if (!cfg) {
+            var legacy = localStorage.getItem('saadoun_achour_settings_v1');
+            if (legacy) {
+              var s = JSON.parse(legacy);
+              if (s.themeColor) cfg = { color: s.themeColor, customHex: s.customHexColor, mode: s.themeMode || 'light' };
+            }
+          }
+          var color = (cfg && cfg.color) || 'emerald';
+          var mode = (cfg && cfg.mode) || 'light';
+          var isDark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          if (isDark) root.classList.add('dark');
+          else root.classList.remove('dark');
+          
+          var presets = {
+            emerald: { p: '#059669', h: '#047857', a: '#065f46', l: '#ecfdf5', b: '#a7f3d0', r: 'rgba(5, 150, 105, 0.35)', fg: '#ffffff', dl: 'rgba(5, 150, 105, 0.18)', db: 'rgba(16, 185, 129, 0.35)', laser: '#10b981' },
+            blue: { p: '#2563eb', h: '#1d4ed8', a: '#1e40af', l: '#eff6ff', b: '#bfdbfe', r: 'rgba(37, 99, 235, 0.35)', fg: '#ffffff', dl: 'rgba(37, 99, 235, 0.18)', db: 'rgba(59, 130, 246, 0.35)', laser: '#3b82f6' },
+            red: { p: '#dc2626', h: '#b91c1c', a: '#991b1b', l: '#fef2f2', b: '#fecaca', r: 'rgba(220, 38, 38, 0.35)', fg: '#ffffff', dl: 'rgba(220, 38, 38, 0.18)', db: 'rgba(239, 68, 68, 0.35)', laser: '#ef4444' },
+            orange: { p: '#ea580c', h: '#c2410c', a: '#9a3412', l: '#fff7ed', b: '#fed7aa', r: 'rgba(234, 88, 12, 0.35)', fg: '#ffffff', dl: 'rgba(234, 88, 12, 0.18)', db: 'rgba(249, 115, 22, 0.35)', laser: '#f97316' },
+            yellow: { p: '#eab308', h: '#ca8a04', a: '#a16207', l: '#fefce8', b: '#fef08a', r: 'rgba(234, 179, 8, 0.35)', fg: '#0f172a', dl: 'rgba(234, 179, 8, 0.18)', db: 'rgba(250, 204, 21, 0.35)', laser: '#facc15' },
+            purple: { p: '#7c3aed', h: '#6d28d9', a: '#5b21b6', l: '#f5f3ff', b: '#ddd6fe', r: 'rgba(124, 58, 237, 0.35)', fg: '#ffffff', dl: 'rgba(124, 58, 237, 0.18)', db: 'rgba(168, 85, 247, 0.35)', laser: '#a855f7' },
+            pink: { p: '#db2777', h: '#be185d', a: '#9d174d', l: '#fdf2f8', b: '#fbcfe8', r: 'rgba(219, 39, 119, 0.35)', fg: '#ffffff', dl: 'rgba(219, 39, 119, 0.18)', db: 'rgba(236, 72, 153, 0.35)', laser: '#ec4899' },
+            gray: { p: '#475569', h: '#334155', a: '#1e293b', l: '#f8fafc', b: '#cbd5e1', r: 'rgba(71, 85, 105, 0.35)', fg: '#ffffff', dl: 'rgba(71, 85, 105, 0.22)', db: 'rgba(148, 163, 184, 0.35)', laser: '#64748b' }
+          };
+          var pal = presets[color] || presets.emerald;
+          if (color === 'custom' && cfg && cfg.customHex) {
+            pal = { p: cfg.customHex, h: cfg.customHex, a: cfg.customHex, l: 'rgba(5,150,105,0.1)', b: 'rgba(5,150,105,0.3)', r: 'rgba(5,150,105,0.35)', fg: '#ffffff', dl: 'rgba(5,150,105,0.2)', db: 'rgba(5,150,105,0.4)', laser: cfg.customHex };
+          }
+          root.style.setProperty('--theme-primary', pal.p);
+          root.style.setProperty('--theme-primary-hover', pal.h);
+          root.style.setProperty('--theme-primary-active', pal.a);
+          root.style.setProperty('--theme-primary-light', isDark ? pal.dl : pal.l);
+          root.style.setProperty('--theme-primary-border', isDark ? pal.db : pal.b);
+          root.style.setProperty('--theme-primary-ring', pal.r);
+          root.style.setProperty('--theme-primary-fg', pal.fg);
+          root.style.setProperty('--theme-primary-gradient-from', pal.p);
+          root.style.setProperty('--theme-primary-gradient-to', pal.h);
+          root.style.setProperty('--theme-laser', pal.laser);
+          if (isDark) {
+            root.style.setProperty('--app-bg', '#0b1120');
+            root.style.setProperty('--app-surface', '#131d31');
+            root.style.setProperty('--app-surface-subtle', '#1e293b');
+            root.style.setProperty('--app-card', '#131d31');
+            root.style.setProperty('--app-border', '#24324a');
+            root.style.setProperty('--app-text', '#f8fafc');
+            root.style.setProperty('--app-text-muted', '#94a3b8');
+            root.style.setProperty('--app-text-subtle', '#64748b');
+            root.style.setProperty('--theme-sidebar-bg', '#0f172a');
+          } else {
+            root.style.setProperty('--app-bg', '#f8fafc');
+            root.style.setProperty('--app-surface', '#ffffff');
+            root.style.setProperty('--app-surface-subtle', '#f8fafc');
+            root.style.setProperty('--app-card', '#ffffff');
+            root.style.setProperty('--app-border', '#e2e8f0');
+            root.style.setProperty('--app-text', '#0f172a');
+            root.style.setProperty('--app-text-muted', '#64748b');
+            root.style.setProperty('--app-text-subtle', '#94a3b8');
+            root.style.setProperty('--theme-sidebar-bg', '#ffffff');
+          }
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--app-bg,#f8fafc)] text-[var(--app-text,#0f172a)] antialiased font-sans selection:bg-[var(--theme-primary,#059669)] selection:text-[var(--theme-primary-fg,#ffffff)] transition-colors duration-150">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
